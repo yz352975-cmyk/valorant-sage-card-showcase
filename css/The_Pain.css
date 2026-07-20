@@ -1,0 +1,486 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #000;
+    font-family: Arial, sans-serif;
+}
+
+.video-page {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    background: #000;
+}
+
+.pain-video {
+    width: 100vw;
+    height: 100vh;
+
+    object-fit: cover;
+    display: block;
+}
+
+/* 顶部黑色渐变蒙版：上方较黑，向下逐渐透明 */
+.video-page::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 100vw;
+    height: 10vh;
+
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 0.9) 35%,
+            rgba(0, 0, 0, 0.45) 50%,
+            rgba(0, 0, 0, 0.15) 70%,
+            rgba(0, 0, 0, 0) 100%
+    );
+}
+
+/* 视频上方的轻微暗色层 */
+/*
+.video-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+    z-index: 1;
+}
+*/
+/* Back 按钮 */
+.back-link {
+    position: fixed;
+    left: 30px;
+    top: 30px;
+    z-index: 10;
+
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition:
+            background 200ms ease,
+            transform 200ms ease,
+            border-color 200ms ease;
+}
+
+.pain-text {
+    position: absolute;
+    left: 8%;
+    top: 8%;
+    z-index: 3;
+
+    color: #ffffff;
+    text-shadow:
+            0 4px 18px rgba(0, 0, 0, 0.85),
+            0 0 2px rgba(255, 255, 255, 0.25);
+}
+/*
+.pain-text h1 {
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 14px;
+
+    text-transform: uppercase;
+}
+*/
+.pain-text h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    margin-bottom: 22px;
+}
+
+.pain-text h2::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.pain-text h2::after {
+    content: "";
+    width: 120px;
+    height: 1px;
+
+    background: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.42),
+            rgba(255, 255, 255, 0)
+    );
+}
+
+.pain-text p {
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 500;
+
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 文字背后加一点淡黑渐变，不是硬黑框 */
+/*
+.pain-text::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: -24px;
+
+    width: 130%;
+    height: 130%;
+    z-index: -1;
+
+    background: linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.16),
+            rgba(0, 0, 0, 0)
+    );
+
+    filter: blur(10px);
+}
+*/
+.back-link:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.75);
+    transform: translateY(-2px);
+}
+
+.pain-text article {
+    border-top: 1px dashed #C8B99C;
+    border-bottom: 1px dashed #C8B99C;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    margin-top: 20px;
+    padding-top: 10px;
+    width: 300px;
+}
+/*
+.pain-text article:last-child {
+    border-bottom: none;
+}
+ */
+.pain-story {
+    margin-top: 24px;
+}
+
+/* 只让正文呼吸，不影响 h1 / h2 */
+.breath-item {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(1.5px);
+
+    animation-name: painTextBreath;
+    animation-duration: 15s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+/* 第一段 */
+.breath-item:nth-child(1) {
+    animation-delay: 0s;
+}
+
+/* 中间引用段 */
+.breath-item:nth-child(2) {
+    animation-delay: 5s;
+}
+
+/* 第三段 */
+.breath-item:nth-child(3) {
+    animation-delay: 10s;
+}
+
+@keyframes painTextBreath {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(1.5px);
+    }
+
+    /* 慢慢出现 */
+    10% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+
+    /* 保持完全显示久一点 */
+    34% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+
+    /* 快速消失 */
+    42% {
+        opacity: 0;
+        transform: translateY(-6px);
+        filter: blur(1.5px);
+    }
+
+    /* 后面保持完全消失 */
+    100% {
+        opacity: 0;
+        transform: translateY(-6px);
+        filter: blur(1.5px);
+    }
+}
+/* 隐形输入框区域 */
+.secret-input-wrap {
+    width: 220px;
+    height: 28px;
+    margin: -6px 0 18px 0;
+
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+            opacity 700ms ease,
+            transform 700ms ease,
+            filter 700ms ease;
+}
+
+.secret-input-wrap.is-hidden {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.secret-input {
+    width: 220px;
+    height: 28px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: transparent;
+    caret-color: rgba(255, 255, 255, 0.95);
+
+    font-size: 17px;
+    font-family: inherit;
+
+    padding: 0;
+}
+
+.secret-input::selection {
+    color: transparent;
+    background: transparent;
+}
+
+/* 旧文本结束时：不要立刻 display:none，先自然淡出 */
+.pain-story {
+    transition:
+            opacity 900ms ease,
+            transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+            filter 900ms ease;
+}
+
+.pain-story.is-ending {
+    opacity: 0;
+    transform: translateY(-14px);
+    filter: blur(3px);
+    pointer-events: none;
+}
+
+/* 新文本默认隐藏，但不直接 display:none，这样出现更自然 */
+.xiuyi-story {
+    max-height: 0;
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+
+    transition:
+            max-height 1200ms ease,
+            opacity 1200ms ease,
+            transform 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+            filter 1200ms ease;
+}
+
+.xiuyi-story.is-visible {
+    max-height: 600px;
+
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* 新文本里的每一段错开浮现 */
+/* 只让带 xiuyi-item 的文本参与浮现动画 */
+.xiuyi-item {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(2px);
+}
+
+.xiuyi-story.is-visible .xiuyi-item {
+    animation: xiuyiTextAppear 900ms ease forwards;
+}
+
+.xiuyi-story.is-visible .xiuyi-item:nth-of-type(1) {
+    animation-delay: 250ms;
+}
+
+@keyframes xiuyiTextAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* 新文本样式 */
+.xiuyi-story p {
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.xiuyi-story article {
+    border-top: 1px dashed #C8B99C;
+    border-bottom: 1px dashed #C8B99C;
+
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    width: 300px;
+}
+#mainTitle,
+#subTitle,
+#cnTitle {
+    transition:
+            opacity 600ms ease,
+            transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+            filter 600ms ease;
+}
+
+.pain-text.is-title-changing #mainTitle,
+.pain-text.is-title-changing #subTitle,
+.pain-text.is-title-changing #cnTitle {
+    opacity: 0;
+    transform: translateY(-10px);
+    filter: blur(2px);
+}
+
+/* 第二个暗号输入框：框不可见，但输入文字可见 */
+.teapot-input-wrap {
+    width: 360px;
+    height: 28px;
+    margin-top: 18px;
+
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+            opacity 600ms ease,
+            transform 600ms ease,
+            filter 600ms ease;
+}
+
+.teapot-input-wrap.is-hidden {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.teapot-input {
+    width: 360px;
+    height: 28px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: rgba(255, 255, 255, 0.9);
+    caret-color: rgba(255, 255, 255, 0.95);
+
+    font-size: 17px;
+    line-height: 1.8;
+    font-family: inherit;
+
+    padding: 0;
+}
+
+/* 选中文字时也保持干净 */
+.teapot-input::selection {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* 新隐藏文本默认不显示 */
+.teapot-reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(2px);
+    pointer-events: none;
+
+    margin-top: 18px;
+
+    transition:
+            opacity 1000ms ease,
+            transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+            filter 1000ms ease;
+}
+
+/* 输入正确后显示 */
+.teapot-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    pointer-events: auto;
+}
